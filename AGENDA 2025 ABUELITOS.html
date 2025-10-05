@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Semanal para Abuelitos</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3, h4 {
+            color: #00ff00; /* Verde neón */
+            margin-top: 0;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 1px solid #00ff00;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* Tarjetas y paneles */
+        .card {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 1px solid #00ff00;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+
+        /* Formularios */
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #111;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Tabs de días */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 10px 15px;
+            background-color: #111;
+            color: #fff;
+            border: 1px solid #00ff00;
+            cursor: pointer;
+            margin: 0 2px 5px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: #00ff00;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Perfil e imagen */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-image-container {
+            width: 120px;
+            height: 120px;
+            border: 2px dashed #00ff00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .profile-image-icon {
+            color: #00ff00;
+            font-size: 50px;
+        }
+
+        .profile-image-text {
+            color: #00ff00;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        /* Botones de acción */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #00ff00;
+            color: #000;
+        }
+
+        .btn-secondary {
+            background-color: #4a4a4a;
+            color: #fff;
+        }
+
+        .btn-danger {
+            background-color: #ff4444;
+            color: #fff;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #00ff00;
+            text-decoration: none;
+        }
+
+        /* Iconos */
+        .icon {
+            font-size: 18px;
+            vertical-align: middle;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* WhatsApp Info */
+        .whatsapp-info {
+            text-align: center;
+            margin-top: 15px;
+            color: #00ff00;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tab-btn {
+                flex: 1 0 auto;
+                text-align: center;
+                margin-bottom: 5px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .profile-image-container {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CONEXION VITAL</h1>
+        <p class="subtitle">Agenda Semanal para Abuelitos</p>
+        
+        <div class="card">
+            <h2>Información Personal</h2>
+            <div class="profile-section">
+                <div class="profile-image-container" id="profileImageContainer">
+                    <img id="profileImage" class="profile-image" alt="Foto del abuelito/a">
+                    <div id="profileIcon" style="color: #00ff00; font-size: 50px;">👤</div>
+                </div>
+                <div class="profile-image-text">Toca para agregar foto</div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre">
+                </div>
+                <div class="form-group">
+                    <label for="edad">Edad:</label>
+                    <input type="text" id="edad" name="edad">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contactoEmergencia">Contacto de Emergencia:</label>
+                    <input type="text" id="contactoEmergencia" name="contactoEmergencia">
+                </div>
+                <div class="form-group">
+                    <label for="telefonoEmergencia">Teléfono de Emergencia:</label>
+                    <input type="tel" id="telefonoEmergencia" name="telefonoEmergencia">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="alergias">Alergias o Condiciones Especiales:</label>
+                <textarea id="alergias" name="alergias"></textarea>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'lunes')">Lunes</button>
+            <button class="tab-btn" onclick="openTab(event, 'martes')">Martes</button>
+            <button class="tab-btn" onclick="openTab(event, 'miercoles')">Miércoles</button>
+            <button class="tab-btn" onclick="openTab(event, 'jueves')">Jueves</button>
+            <button class="tab-btn" onclick="openTab(event, 'viernes')">Viernes</button>
+            <button class="tab-btn" onclick="openTab(event, 'sabado')">Sábado</button>
+            <button class="tab-btn" onclick="openTab(event, 'domingo')">Domingo</button>
+        </div>
+        
+        <!-- Lunes -->
+        <div id="lunes" class="tab-content active">
+            <h2>Lunes</h2>
+            
+            <h3>Medicamentos</h3>
+            <textarea id="medicamentos-lunes" placeholder="Anotar medicamentos y horarios..."></textarea>
+            
+            <h3>Comidas</h3>
+            <div class="form-group">
+                <label for="desayuno-lunes">Desayuno:</label>
+                <input type="text" id="desayuno-lunes">
+            </div>
+            <div class="form-group">
+                <label for="almuerzo-lunes">Almuerzo:</label>
+                <input type="text" id="almuerzo-lunes">
+            </div>
+            <div class="form-group">
+                <label for="cena-lunes">Cena:</label>
+                <input type="text" id="cena-lunes">
+            </div>
+            
+            <h3>Actividades Programadas</h3>
+            <textarea id="actividades-lunes" placeholder="Detallar actividades..."></textarea>
+            
+            <h3>Citas Médicas</h3>
+            <textarea id="citas-lunes" placeholder="Anotar hora, médico, dirección..."></textarea>
+            
+            <h3>Notas Importantes</h3>
+            <textarea id="notas-lunes" placeholder="Otras observaciones..."></textarea>
+        </div>
+        
+        <!-- Martes -->
+        <div id="martes" class="tab-content">
+            <h2>Martes</h2>
+            
+            <h3>Medicamentos</h3>
+            <textarea id="medicamentos-martes" placeholder="Anotar medicamentos y horarios..."></textarea>
+            
+            <h3>Comidas</h3>
+            <div class="form-group">
+                <label for="desayuno-martes">Desayuno:</label>
+                <input type="text" id="desayuno-martes">
+            </div>
+            <div class="form-group">
+                <label for="almuerzo-martes">Almuerzo:</label>
+                <input type="text" id="almuerzo-martes">
+            </div>
+            <div class="form-group">
+                <label for="cena-martes">Cena:</label>
+                <input type="text" id="cena-martes">
+            </div>
+            
+            <h3>Actividades Programadas</h3>
+            <textarea id="actividades-martes" placeholder="Detallar actividades..."></textarea>
+            
+            <h3>Citas Médicas</h3>
+            <textarea id="citas-martes" placeholder="Anotar hora, médico, dirección..."></textarea>
+            
+            <h3>Notas Importantes</h3>
+            <textarea id="notas-martes" placeholder="Otras observaciones..."></textarea>
+        </div>
+        
+        <!-- Miércoles -->
+        <div id="miercoles" class="tab-content">
+            <h2>Miércoles</h2>
+            
+            <h3>Medicamentos</h3>
+            <textarea id="medicamentos-miercoles" placeholder="Anotar medicamentos y horarios..."></textarea>
+            
+            <h3>Comidas</h3>
+            <div class="form-group">
+                <label for="desayuno-miercoles">Desayuno:</label>
+                <input type="text" id="desayuno-miercoles">
+            </div>
+            <div class="form-group">
+                <label for="almuerzo-miercoles">Almuerzo:</label>
+                <input type="text" id="almuerzo-miercoles">
+            </div>
+            <div class="form-group">
+                <label for="cena-miercoles">Cena:</label>
+                <input type="text" id="cena-miercoles">
+            </div>
+            
+            <h3>Actividades Programadas</h3>
+            <textarea id="actividades-miercoles" placeholder="Detallar actividades..."></textarea>
+            
+            <h3>Citas Médicas</h3>
+            <textarea id="citas-miercoles" placeholder="Anotar hora, médico, dirección..."></textarea>
+            
+            <h3>Notas Importantes</h3>
+            <textarea id="notas-miercoles" placeholder="Otras observaciones..."></textarea>
+        </div>
+        
+        <!-- Jueves -->
+        <div id="jueves" class="tab-content">
+            <h2>Jueves</h2>
+            
+            <h3>Medicamentos</h3>
+            <textarea id="medicamentos-jueves" placeholder="Anotar medicamentos y horarios..."></textarea>
+            
+            <h3>Comidas</h3>
+            <div class="form-group">
+                <label for="desayuno-jueves">Desayuno:</label>
+                <input type="text" id="desayuno-jueves">
+            </div>
+            <div class="form-group">
+                <label for="almuerzo-jueves">Almuerzo:</label>
+                <input type="text" id="almuerzo-jueves">
+            </div>
+            <div class="form-group">
+                <label for="cena-jueves">Cena:</label>
+                <input type="text" id="cena-jueves">
+            </div>
+            
+            <h3>Actividades Programadas</h3>
+            <textarea id="actividades-jueves" placeholder="Detallar actividades..."></textarea>
+            
+            <h3>Citas Médicas</h3>
+            <textarea id="citas-jueves" placeholder="Anotar hora, médico, dirección..."></textarea>
+            
+            <h3>Notas Importantes</h3>
+            <textarea id="notas-jueves" placeholder="Otras observaciones..."></textarea>
+        </div>
+        
+        <!-- Viernes -->
+        <div id="viernes" class="tab-content">
+            <h2>Viernes</h2>
+            
+            <h3>Medicamentos</h3>
+            <textarea id="medicamentos-viernes" placeholder="Anotar medicamentos y horarios..."></textarea>
+            
+            <h3>Comidas</h3>
+            <div class="form-group">
+                <label for="desayuno-viernes">Desayuno:</label>
+                <input type="text" id="desayuno-viernes">
+            </div>
+            <div class="form-group">
+                <label for="almuerzo-viernes">Almuerzo:</label>
+                <input type="text" id="almuerzo-viernes">
+            </div>
+            <div class="form-group">
+                <label for="cena-viernes">Cena:</label>
+                <input type="text" id="cena-viernes">
+            </div>
+            
+            <h3>Actividades Programadas</h3>
+            <textarea id="actividades-viernes" placeholder="Detallar actividades..."></textarea>
+            
+            <h3>Citas Médicas</h3>
+            <textarea id="citas-viernes" placeholder="Anotar hora, médico, dirección..."></textarea>
+            
+            <h3>Notas Importantes</h3>
+            <textarea id="notas-viernes" placeholder="Otras observaciones..."></textarea>
+        </div>
+        
+        <!-- Sábado -->
+        <div id="sabado" class="tab-content">
+            <h2>Sábado</h2>
+            
+            <h3>Medicamentos</h3>
+            <textarea id="medicamentos-sabado" placeholder="Anotar medicamentos y horarios..."></textarea>
+            
+            <h3>Comidas</h3>
+            <div class="form-group">
+                <label for="desayuno-sabado">Desayuno:</label>
+                <input type="text" id="desayuno-sabado">
+            </div>
+            <div class="form-group">
+                <label for="almuerzo-sabado">Almuerzo:</label>
+                <input type="text" id="almuerzo-sabado">
+            </div>
+            <div class="form-group">
+                <label for="cena-sabado">Cena:</label>
+                <input type="text" id="cena-sabado">
+            </div>
+            
+            <h3>Actividades Programadas</h3>
+            <textarea id="actividades-sabado" placeholder="Detallar actividades..."></textarea>
+            
+            <h3>Citas Médicas</h3>
+            <textarea id="citas-sabado" placeholder="Anotar hora, médico, dirección..."></textarea>
+            
+            <h3>Notas Importantes</h3>
+            <textarea id="notas-sabado" placeholder="Otras observaciones..."></textarea>
+        </div>
+        
+        <!-- Domingo -->
+        <div id="domingo" class="tab-content">
+            <h2>Domingo</h2>
+            
+            <h3>Medicamentos</h3>
+            <textarea id="medicamentos-domingo" placeholder="Anotar medicamentos y horarios..."></textarea>
+            
+            <h3>Comidas</h3>
+            <div class="form-group">
+                <label for="desayuno-domingo">Desayuno:</label>
+                <input type="text" id="desayuno-domingo">
+            </div>
+            <div class="form-group">
+                <label for="almuerzo-domingo">Almuerzo:</label>
+                <input type="text" id="almuerzo-domingo">
+            </div>
+            <div class="form-group">
+                <label for="cena-domingo">Cena:</label>
+                <input type="text" id="cena-domingo">
+            </div>
+            
+            <h3>Actividades Programadas</h3>
+            <textarea id="actividades-domingo" placeholder="Detallar actividades..."></textarea>
+            
+            <h3>Citas Médicas</h3>
+            <textarea id="citas-domingo" placeholder="Anotar hora, médico, dirección..."></textarea>
+            
+            <h3>Notas Importantes</h3>
+            <textarea id="notas-domingo" placeholder="Otras observaciones..."></textarea>
+        </div>
+        
+        <div class="card">
+            <h2>Resumen Semanal</h2>
+            
+            <h3>Evolución General</h3>
+            <textarea id="evolucion" placeholder="Anotar observaciones generales de la semana..."></textarea>
+            
+            <h3>Plan para la Próxima Semana</h3>
+            <textarea id="plan-proximo" placeholder="Anotar planes y objetivos..."></textarea>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="guardarDatos()">
+                <span class="icon">💾</span> Guardar Datos
+            </button>
+            <button class="btn btn-secondary" onclick="imprimirAgenda()">
+                <span class="icon">🖨️</span> Imprimir
+            </button>
+            <button class="btn btn-danger" onclick="limpiarTodo()">
+                <span class="icon">🗑️</span> Limpiar Todo
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>CONEXION VITAL</p>
+            <p>Agenda Semanal para el Cuidado de Personas Mayores</p>
+            <div class="whatsapp-info">
+                <p>WhatsApp: 1 602 8002827</p>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+
+    <script>
+        // Manejar cambio de pestañas
+        function openTab(evt, dayName) {
+            var i, tabContent, tabButtons;
+            
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].style.display = "none";
+                tabContent[i].classList.remove("active");
+            }
+            
+            tabButtons = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            document.getElementById(dayName).style.display = "block";
+            document.getElementById(dayName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Manejar carga de imagen
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileImageContainer = document.getElementById('profileImageContainer');
+            const profileImage = document.getElementById('profileImage');
+            const profileIcon = document.getElementById('profileIcon');
+            const imageInput = document.getElementById('imageInput');
+            
+            // Cargar datos guardados
+            cargarDatosGuardados();
+            
+            profileImageContainer.addEventListener('click', function() {
+                imageInput.click();
+            });
+            
+            imageInput.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        profileImage.src = event.target.result;
+                        profileImage.style.display = 'block';
+                        profileIcon.style.display = 'none';
+                        
+                        // Guardar imagen en localStorage
+                        localStorage.setItem('profileImage', event.target.result);
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // Comprobar si hay una imagen guardada
+            const savedImage = localStorage.getItem('profileImage');
+            if (savedImage) {
+                profileImage.src = savedImage;
+                profileImage.style.display = 'block';
+                profileIcon.style.display = 'none';
+            }
+        });
+        
+        // Guardar datos
+        function guardarDatos() {
+            const datosFormulario = {};
+            
+            // Información personal
+            datosFormulario.nombre = document.getElementById('nombre').value;
+            datosFormulario.edad = document.getElementById('edad').value;
+            datosFormulario.contactoEmergencia = document.getElementById('contactoEmergencia').value;
+            datosFormulario.telefonoEmergencia = document.getElementById('telefonoEmergencia').value;
+            datosFormulario.alergias = document.getElementById('alergias').value;
+            
+            // Datos de cada día
+            const dias = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+            datosFormulario.dias = {};
+            
+            dias.forEach(dia => {
+                datosFormulario.dias[dia] = {
+                    medicamentos: document.getElementById(`medicamentos-${dia}`).value,
+                    desayuno: document.getElementById(`desayuno-${dia}`).value,
+                    almuerzo: document.getElementById(`almuerzo-${dia}`).value,
+                    cena: document.getElementById(`cena-${dia}`).value,
+                    actividades: document.getElementById(`actividades-${dia}`).value,
+                    citas: document.getElementById(`citas-${dia}`).value,
+                    notas: document.getElementById(`notas-${dia}`).value
+                };
+            });
+            
+            // Resumen semanal
+            datosFormulario.evolucion = document.getElementById('evolucion').value;
+            datosFormulario.planProximo = document.getElementById('plan-proximo').value;
+            
+            // Guardar en localStorage
+            localStorage.setItem('agendaConexionVital', JSON.stringify(datosFormulario));
+            
+            // Mostrar mensaje de confirmación
+            alert('¡Datos guardados correctamente!');
+        }
+        
+        // Cargar datos guardados
+        function cargarDatosGuardados() {
+            const datosGuardados = localStorage.getItem('agendaConexionVital');
+            
+            if (datosGuardados) {
+                const datos = JSON.parse(datosGuardados);
+                
+                // Información personal
+                document.getElementById('nombre').value = datos.nombre || '';
+                document.getElementById('edad').value = datos.edad || '';
+                document.getElementById('contactoEmergencia').value = datos.contactoEmergencia || '';
+                document.getElementById('telefonoEmergencia').value = datos.telefonoEmergencia || '';
+                document.getElementById('alergias').value = datos.alergias || '';
+                
+                // Datos de cada día
+                if (datos.dias) {
+                    const dias = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+                    
+                    dias.forEach(dia => {
+                        if (datos.dias[dia]) {
+                            document.getElementById(`medicamentos-${dia}`).value = datos.dias[dia].medicamentos || '';
+                            document.getElementById(`desayuno-${dia}`).value = datos.dias[dia].desayuno || '';
+                            document.getElementById(`almuerzo-${dia}`).value = datos.dias[dia].almuerzo || '';
+                            document.getElementById(`cena-${dia}`).value = datos.dias[dia].cena || '';
+                            document.getElementById(`actividades-${dia}`).value = datos.dias[dia].actividades || '';
+                            document.getElementById(`citas-${dia}`).value = datos.dias[dia].citas || '';
+                            document.getElementById(`notas-${dia}`).value = datos.dias[dia].notas || '';
+                        }
+                    });
+                }
+                
+                // Resumen semanal
+                document.getElementById('evolucion').value = datos.evolucion || '';
+                document.getElementById('plan-proximo').value = datos.planProximo || '';
+            }
+        }
+        
+        // Imprimir agenda
+        function imprimirAgenda() {
+            window.print();
+        }
+        
+        // Limpiar todos los campos
+        function limpiarTodo() {
+            if (confirm('¿Estás seguro de que deseas limpiar todos los datos de la agenda?')) {
+                // Limpiar localStorage
+                localStorage.removeItem('agendaConexionVital');
+                
+                // Limpiar campos de información personal
+                document.getElementById('nombre').value = '';
+                document.getElementById('edad').value = '';
+                document.getElementById('contactoEmergencia').value = '';
+                document.getElementById('telefonoEmergencia').value = '';
+                document.getElementById('alergias').value = '';
+                
+                // Limpiar campos de cada día
+                const dias = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+                
+                dias.forEach(dia => {
+                    document.getElementById(`medicamentos-${dia}`).value = '';
+                    document.getElementById(`desayuno-${dia}`).value = '';
+                    document.getElementById(`almuerzo-${dia}`).value = '';
+                    document.getElementById(`cena-${dia}`).value = '';
+                    document.getElementById(`actividades-${dia}`).value = '';
+                    document.getElementById(`citas-${dia}`).value = '';
+                    document.getElementById(`notas-${dia}`).value = '';
+                });
+                
+                // Limpiar resumen semanal
+                document.getElementById('evolucion').value = '';
+                document.getElementById('plan-proximo').value = '';
+                
+                // Mantener la imagen
+                alert('Todos los campos han sido limpiados.');
+            }
+        }
+    </script>
+</body>
+</html>
